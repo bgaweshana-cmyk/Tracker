@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard – G's Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<style>
+/* ===== Dashboard KPIs ===== */
+.kpi-row {
+  display:flex;
+  gap:16px;
+  margin-bottom:16px;
+  flex-wrap:wrap;
+}
+.kpi-box {
+  background:linear-gradient(180deg,#0b0c14,#13141f);
+  padding:12px 16px;
+  border-radius:10px;
+  flex:1 1 120px;
+  transition:transform 0.25s, box-shadow 0.25s;
+  cursor:pointer;
+}
+.kpi-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,255,100,0.25);
+}
+.kpi-value {
+  font-size:1.6em;
+  font-weight:bold;
+  margin-top:4px;
+  color:#0f0;
+  transition: color 0.3s;
+}
+
+/* ===== Calendar ===== */
+.calendar-weekdays, .calendar-grid {
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+}
+.calendar-weekdays div {
+  text-align:center;
+  font-weight:bold;
+  color:#888;
+  padding:4px 0;
+}
+.calendar-grid {
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:6px;
+  margin-top:10px;
+  min-height:200px;
+}
+.calendar-tile {
+  background:#111;
+  color:#aaa;
+  padding:10px 6px;
+  border-radius:8px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  min-height:60px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.calendar-tile:hover {
+  transform: translateY(-3px);
+  box-shadow:0 5px 15px rgba(0,255,150,0.2);
+}
+.tile-win { background:#0a220a; color:#0f0; }
+.tile-loss { background:#220a0a; color:#f55; }
+.tile-be { background:#222; color:#ccc; }
+.tile-empty { background:#111; color:#555; }
+
+.day-number {
+  font-weight:bold;
+  margin-bottom:4px;
+}
+.pnl-display { font-weight:bold; font-size:0.9em; }
+
+/* Monthly total profit on top */
+#monthTotal {
+  font-size:2em;
+  font-weight:bold;
+  margin:8px 0;
+  text-align:center;
+  transition: color 0.5s, transform 0.4s;
+}
+
+/* Recent trades */
+.recent-item {
+  display:flex;
+  justify-content:space-between;
+  padding:6px 8px;
+  border-bottom:1px dashed rgba(255,255,255,0.1);
+  transition: background 0.2s, transform 0.2s;
+}
+.recent-item:hover {
+  background:rgba(0,255,100,0.05);
+  transform: translateX(3px);
+}
+.recent-item .small.muted {
+  color:#888;
+  font-size:0.8em;
+}
+
+/* Card */
+.card { background:#0d0e18; border-radius:12px; padding:12px 16px; margin-bottom:14px; }
+.card-header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+</style>
+
+
+<body class="theme-dark">
+<header class="site-header">
+  <div class="brand">
+    <div class="logo">G</div>
+    <div class="brand-text">
+      <h1>G's Tracker</h1>
+      <div class="muted">Dashboard</div>
+    </div>
+  </div>
+
+  <nav class="main-nav">
+    <a href="dashboard.html" class="nav-link active">Dashboard</a>
+    <a href="graphs.html" class="nav-link">Graphs</a>
+    <a href="journal.html" class="nav-link">Journal</a>
+    <a href="performance.html" class="nav-link">Performance</a>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- KPI ROW -->
+  <section class="kpi-row" aria-label="Key performance indicators">
+    <div class="kpi-box">
+      <div class="small muted">Total PnL (pips)</div>
+      <div id="totalPnl" class="kpi-value">0</div>
+    </div>
+
+    <div class="kpi-box">
+      <div class="small muted">Wins</div>
+      <div id="totalWins" class="kpi-value">0</div>
+    </div>
+
+    <div class="kpi-box">
+      <div class="small muted">Losses</div>
+      <div id="totalLosses" class="kpi-value">0</div>
+    </div>
+
+    <div class="kpi-box">
+      <div class="small muted">Break Even</div>
+      <div id="totalBE" class="kpi-value">0</div>
+    </div>
+
+    <div class="kpi-box">
+      <div class="small muted">Win Rate</div>
+      <div id="winRate" class="kpi-value">0%</div>
+    </div>
+  </section>
+
+  <!-- Calendar card -->
+  <section class="card">
+    <div class="card-header">
+      <h2>Monthly Calendar</h2>
+      <div class="controls">
+        <button id="prevMonth" class="btn btn-ghost">‹ Prev</button>
+        <div id="calendarTitle" class="muted small">Month Year</div>
+        <button id="nextMonth" class="btn btn-ghost">Next ›</button>
+      </div>
+    </div>
+
+    <!-- Weekday headings -->
+    <div id="calendarWeekdays" class="calendar-weekdays" aria-hidden="true"></div>
+
+    <!-- Calendar grid -->
+    <div id="calendarGrid" class="calendar-grid" role="grid" aria-label="Monthly performance calendar"></div>
+  </section>
+
+  <!-- Recent trades + quick import/export (optional) -->
+  <section class="card" style="margin-top:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3>Recent Trades</h3>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input id="fileInput" type="file" accept=".csv,.xls,.xlsx" style="display:none" />
+        <button id="importBtn" class="btn btn-ghost">Import CSV/XLSX</button>
+        <button id="exportBtn" class="btn btn-primary">Export CSV</button>
+        <button id="addTradeBtn" class="btn btn-primary">Add Trade</button>
+      </div>
+    </div>
+
+    <div id="recentTrades" class="recent-list" style="margin-top:10px"></div>
+  </section>
+</main>
+
+<!-- dependencies (required by app.js if you use import/export) -->
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+<!-- core app (must exist and expose window.GTracker) -->
+<script src="js/app.js"></script>
+
+<!-- this dashboard implementation -->
+<script src="js/dashboard.js"></script>
+</body>
+</html>

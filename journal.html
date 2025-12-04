@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>G's Tracker — Journal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-dark">
+  <header class="site-header small">
+    <div class="brand">
+      <div class="logo">G</div>
+      <div>
+        <h1>Journal</h1>
+        <div class="muted">Add / edit / import / export</div>
+      </div>
+    </div>
+    <nav class="main-nav">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="graphs.html" class="nav-link">Graphs</a>
+      <a href="performance.html" class="nav-link">Performance</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="card-header">
+        <h3>Journal</h3>
+        <div style="display:flex;gap:8px; flex-wrap:wrap;">
+          <button id="colBtn" class="btn btn-ghost">Add Column</button>
+          <button id="importBtn_j" class="btn btn-ghost">Import</button>
+          <button id="exportBtn_j" class="btn btn-primary">Export</button>
+          <button id="addRowBtn_j" class="btn btn-primary">Add Row</button>
+          <button id="clearBtn_j" class="btn btn-danger">Clear Journal</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="journalTable" class="data-table" contenteditable="true">
+          <thead id="journalHead"></thead>
+          <tbody id="journalBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+  <script src="js/app.js"></script>
+  <script src="js/journal.js"></script>
+</body>
+</html>

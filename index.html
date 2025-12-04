@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>G's Tracker — Home</title>
+  <style>
+    /* === Root & Variables === */
+    :root{
+      --bg:#0f1226;
+      --card:#121428;
+      --muted:#c9d0ff;
+      --accent1:#7a2be2;
+      --accent2:#ff66b2;
+      --accent3:#3ab0ff;
+      --glass: rgba(255,255,255,0.03);
+      --glass-border: rgba(255,255,255,0.06);
+      --text:#e9eefc;
+      --radius:12px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box;}
+    body{margin:0;height:100%;background:linear-gradient(180deg,#070612,var(--bg));color:var(--text);-webkit-font-smoothing:antialiased;}
+    a{color:inherit;text-decoration:none;}
+
+    /* === Header === */
+    .site-header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);border-bottom:1px solid var(--glass-border);}
+    .brand{display:flex;gap:16px;align-items:center;}
+    .logo{width:50px;height:50px;border-radius:var(--radius);background:linear-gradient(135deg,var(--accent2),var(--accent1));display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:20px;}
+    .brand h1{margin:0;font-size:20px;}
+    .muted{color:var(--muted);font-size:13px;}
+
+    /* Nav */
+    .main-nav{display:flex;gap:16px;}
+    .nav-link{padding:8px 14px;border-radius:var(--radius);color:var(--muted);transition:all .18s;}
+    .nav-link:hover,.nav-link.active{background:linear-gradient(90deg,rgba(122,43,226,0.08),rgba(58,176,255,0.04));color:var(--text);transform:translateY(-2px);}
+
+    /* Buttons */
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:var(--radius);border:0;cursor:pointer;font-weight:600;transition:all .2s;}
+    .btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent3));color:#fff;box-shadow:0 8px 20px rgba(58,176,255,0.06);}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(58,176,255,0.1);}
+    .btn-ghost{background:transparent;border:1px solid var(--glass-border);color:var(--muted);}
+    .btn-ghost:hover{background:rgba(255,255,255,0.05);color:#fff;}
+
+    /* Main Hero */
+    .home-hero{max-width:1200px;margin:32px auto;padding:0 16px;display:flex;flex-direction:column;gap:32px;}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:var(--radius);padding:24px;box-shadow:0 8px 20px rgba(0,0,0,0.4);}
+    .hero-card h2{margin-top:0;color:var(--accent1);}
+    .hero-actions{display:flex;gap:16px;margin-top:16px;flex-wrap:wrap;}
+    .small{font-size:12px;}
+    
+    /* Features Grid */
+    .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
+    .feature{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:var(--radius);padding:16px;transition:transform .2s, box-shadow .2s;}
+    .feature:hover{transform:translateY(-4px);box-shadow:0 10px 25px rgba(58,176,255,0.2);}
+    .feature h4{margin:0 0 8px 0;color:var(--accent2);}
+    .feature p{margin:0;color:var(--muted);font-size:14px;}
+
+    /* Footer */
+    .site-footer{text-align:center;padding:16px 0;color:var(--muted);border-top:1px solid var(--glass-border);margin-top:32px;}
+
+    @media(max-width:900px){
+      .main-nav{flex-wrap:wrap;gap:8px;}
+      .hero-actions{flex-direction:column;}
+    }
+
+  </style>
+</head>
+<body class="theme-dark">
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">G</div>
+      <div>
+        <h1>G's Tracker</h1>
+        <p class="muted">Trading Journal • Track, analyze, improve</p>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <a href="dashboard.html" class="nav-link active">Dashboard</a>
+      <a href="graphs.html" class="nav-link">Graphs</a>
+      <a href="journal.html" class="nav-link">Journal</a>
+      <a href="performance.html" class="nav-link">Performance</a>
+    </nav>
+  </header>
+
+  <main class="home-hero">
+    <section class="hero-card">
+      <h2>Professional Trading Journal</h2>
+      <p>Auto-sync charts, import/export, calendar heatmap, performance tables, and flexible journal columns.</p>
+      <div class="hero-actions">
+        <a href="dashboard.html" class="btn btn-primary">Open Dashboard</a>
+        <a href="journal.html" class="btn btn-ghost">Open Journal</a>
+      </div>
+      <p class="small muted" style="margin-top:12px">Built for traders</p>
+    </section>
+
+    <section class="features-grid">
+      <div class="feature">
+        <h4>Auto updating dashboard</h4>
+        <p>Win rate, profit factor, calendar, and recent trades — all synchronized.</p>
+      </div>
+      <div class="feature">
+        <h4>Flexible journal</h4>
+        <p>Add/edit/delete rows, add/remove columns, attachments & Discord links.</p>
+      </div>
+      <div class="feature">
+        <h4>Import / Export</h4>
+        <p>CSV / XLSX import using auto-mapping, and CSV export.</p>
+      </div>
+      <div class="feature">
+        <h4>Charts & tables</h4>
+        <p>Progress worm, winrate by setup, timeframe profit & detailed performance tables.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer muted">© G's Tracker — Trading Journal</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

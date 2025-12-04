@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>G's Tracker — Performance</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-dark">
+  <header class="site-header small">
+    <div class="brand"><div class="logo">G</div><div><h1>Performance</h1><div class="muted">Summaries & tables</div></div></div>
+    <nav class="main-nav">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="graphs.html" class="nav-link">Graphs</a>
+      <a href="journal.html" class="nav-link">Journal</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h3>By Trade Type</h3>
+      <div id="tableTradeType"></div>
+    </section>
+
+    <section class="card">
+      <h3>By Entry Time Frame</h3>
+      <div id="tableTimeFrame"></div>
+    </section>
+
+    <section class="card">
+      <h3>By Position</h3>
+      <div id="tablePosition"></div>
+    </section>
+
+    <section class="card">
+      <h3>By Pair</h3>
+      <div id="tablePairs"></div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/performance.js"></script>
+</body>
+</html>
